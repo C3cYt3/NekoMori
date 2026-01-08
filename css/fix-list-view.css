@@ -1,0 +1,256 @@
+/* Fix para Vista de Lista y Nombres de Productos ૮₍ ´• ˕ •` ₎ა */
+
+/* Vista de Lista - Asegurar que los nombres se vean */
+.products-grid.list-view {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+}
+
+.products-grid.list-view .product-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 1rem !important;
+    background: white !important;
+    border-radius: 15px !important;
+    box-shadow: 0 4px 15px rgba(232, 180, 203, 0.15) !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid transparent !important;
+    min-height: 120px !important;
+}
+
+.products-grid.list-view .product-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(232, 180, 203, 0.25) !important;
+    border-color: var(--primary-pink) !important;
+}
+
+.products-grid.list-view .product-image {
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, var(--light-pink), var(--pastel-purple)) !important;
+    border-radius: 12px !important;
+    font-size: 2rem !important;
+    margin-right: 1.5rem !important;
+    flex-shrink: 0 !important;
+}
+
+.products-grid.list-view .product-info {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-height: 80px !important;
+}
+
+.products-grid.list-view .product-info h3 {
+    font-size: 1.2rem !important;
+    font-weight: 600 !important;
+    color: var(--text-dark) !important;
+    margin: 0 0 0.5rem 0 !important;
+    line-height: 1.3 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.products-grid.list-view .product-info p {
+    font-size: 0.9rem !important;
+    color: var(--text-light) !important;
+    margin: 0 0 0.5rem 0 !important;
+    line-height: 1.4 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+.products-grid.list-view .product-price {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    color: var(--primary-pink) !important;
+    margin: 0.5rem 0 !important;
+}
+
+.products-grid.list-view .product-actions {
+    display: flex !important;
+    gap: 0.5rem !important;
+    align-items: center !important;
+    margin-left: 1rem !important;
+    flex-shrink: 0 !important;
+}
+
+.products-grid.list-view .favorite-btn {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    background: rgba(232, 180, 203, 0.1) !important;
+    border: 2px solid var(--primary-pink) !important;
+    color: var(--primary-pink) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.products-grid.list-view .favorite-btn:hover,
+.products-grid.list-view .favorite-btn.active {
+    background: var(--primary-pink) !important;
+    color: white !important;
+}
+
+.products-grid.list-view .add-to-cart {
+    padding: 0.7rem 1.5rem !important;
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink)) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    transition: all 0.3s ease !important;
+    white-space: nowrap !important;
+}
+
+.products-grid.list-view .add-to-cart:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(232, 180, 203, 0.4) !important;
+}
+
+/* Vista Grid - Asegurar que los nombres se vean correctamente */
+.products-grid:not(.list-view) .product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    background: white !important;
+    border-radius: 20px !important;
+    padding: 2.5rem !important;
+    box-shadow: 0 5px 20px var(--shadow) !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid transparent !important;
+}
+
+.products-grid:not(.list-view) .product-info h3 {
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    color: var(--text-dark) !important;
+    margin: 1rem 0 0.5rem 0 !important;
+    line-height: 1.3 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    text-align: left !important;
+}
+
+.products-grid:not(.list-view) .product-info p {
+    font-size: 0.9rem !important;
+    color: var(--text-light) !important;
+    margin: 0 0 1rem 0 !important;
+    line-height: 1.4 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+/* Asegurar que todos los textos sean visibles */
+.product-card h3,
+.product-card p,
+.product-card .product-price {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: inherit !important;
+}
+
+/* Mejorar el dropdown de ordenamiento */
+.sort-dropdown {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+}
+
+.sort-dropdown label {
+    font-weight: 600 !important;
+    color: var(--text-dark) !important;
+    white-space: nowrap !important;
+}
+
+.sort-dropdown select {
+    padding: 0.7rem 1rem !important;
+    border: 2px solid var(--primary-pink) !important;
+    border-radius: 25px !important;
+    background: white !important;
+    color: var(--text-dark) !important;
+    font-weight: 500 !important;
+    min-width: 200px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.sort-dropdown select:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(232, 180, 203, 0.3) !important;
+    border-color: var(--secondary-pink) !important;
+}
+
+.sort-dropdown select:hover {
+    background: var(--light-pink) !important;
+}
+
+/* Indicador visual de ordenamiento activo */
+.sort-dropdown select.sorting {
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink)) !important;
+    color: white !important;
+    animation: pulse 0.5s ease !important;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive para vista de lista */
+@media (max-width: 768px) {
+    .products-grid.list-view .product-card {
+        flex-direction: column !important;
+        text-align: center !important;
+    }
+    
+    .products-grid.list-view .product-image {
+        margin-right: 0 !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .products-grid.list-view .product-actions {
+        margin-left: 0 !important;
+        margin-top: 1rem !important;
+        justify-content: center !important;
+    }
+}
+
+/* Asegurar que los productos sean visibles durante las transiciones */
+.product-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.product-card.hidden {
+    display: none !important;
+}
+
+/* Mejorar la animación de cambio de vista */
+.products-grid {
+    transition: all 0.3s ease !important;
+}
+
+.view-mode-toggle .view-btn.active {
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink)) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 15px rgba(232, 180, 203, 0.3) !important;
+}

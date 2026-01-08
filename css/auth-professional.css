@@ -1,0 +1,734 @@
+/* 🔐 ESTILOS PROFESIONALES PARA AUTENTICACIÓN - NekoMori! */
+
+/* ==================== MODAL BASE ==================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: slideInUp 0.4s ease;
+}
+
+.auth-modal {
+    max-width: 500px;
+}
+
+/* ==================== BOTÓN CERRAR ==================== */
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1;
+    transition: all 0.3s ease;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.close:hover {
+    color: var(--primary-pink);
+    background: rgba(232, 180, 203, 0.1);
+    transform: scale(1.1);
+}
+
+/* ==================== PESTAÑAS DE AUTENTICACIÓN ==================== */
+.auth-toggle {
+    display: flex;
+    background: var(--light-pink);
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 1.2rem 1.5rem;
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.auth-tab.active {
+    background: white;
+    color: var(--primary-pink);
+    box-shadow: 0 -2px 10px rgba(232, 180, 203, 0.2);
+}
+
+.auth-tab:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--primary-pink);
+}
+
+/* ==================== SECCIONES DE AUTENTICACIÓN ==================== */
+.auth-section {
+    display: none;
+    padding: 2.5rem;
+    text-align: center;
+}
+
+.auth-section.active {
+    display: block;
+}
+
+.auth-section h2 {
+    color: var(--primary-pink);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.auth-subtitle {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ==================== OPCIONES DE LOGIN ==================== */
+.login-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1rem 1.5rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    background: white;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.login-btn:hover {
+    border-color: var(--primary-pink);
+    background: var(--light-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(232, 180, 203, 0.3);
+}
+
+.login-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.google-login {
+    border-color: #4285f4;
+    color: #4285f4;
+}
+
+.google-login:hover {
+    background: #4285f4;
+    color: white;
+    border-color: #4285f4;
+}
+
+.email-login {
+    border-color: var(--primary-pink);
+    color: var(--primary-pink);
+}
+
+.phone-login {
+    border-color: #28a745;
+    color: #28a745;
+}
+
+.phone-login:hover {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+/* ==================== DIVISOR ==================== */
+.divider {
+    position: relative;
+    text-align: center;
+    margin: 2rem 0;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e0e0e0;
+    z-index: 1;
+}
+
+.divider span {
+    background: white;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ==================== FORMULARIOS ==================== */
+.login-form,
+.register-form {
+    text-align: left;
+    margin-top: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: white;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-pink);
+    box-shadow: 0 0 0 3px rgba(232, 180, 203, 0.1);
+    background: var(--light-pink);
+}
+
+.form-group input::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+.form-group input.error {
+    border-color: #ff4757;
+    background: rgba(255, 71, 87, 0.05);
+}
+
+/* ==================== CHECKBOXES PERSONALIZADOS ==================== */
+.checkbox-group {
+    margin-bottom: 1.5rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--text-dark);
+}
+
+.checkbox-label input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary-pink);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark {
+    background: var(--primary-pink);
+    border-color: var(--primary-pink);
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+    content: '✓';
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.checkbox-label:hover .checkmark {
+    border-color: var(--secondary-pink);
+    background: var(--light-pink);
+}
+
+.checkbox-label a {
+    color: var(--primary-pink);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.checkbox-label a:hover {
+    text-decoration: underline;
+}
+
+/* ==================== BOTONES DE ENVÍO ==================== */
+.auth-submit-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.auth-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(232, 180, 203, 0.4);
+}
+
+.auth-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ==================== ENLACES DE AUTENTICACIÓN ==================== */
+.auth-link {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-top: 1rem;
+}
+
+.auth-link a {
+    color: var(--primary-pink);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* ==================== MENÚ DE USUARIO ==================== */
+.user-menu-active {
+    background: white !important;
+    border: 2px solid var(--primary-pink) !important;
+    color: var(--primary-pink) !important;
+    position: relative;
+}
+
+.user-menu-active:hover {
+    background: var(--light-pink) !important;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-pink);
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-name {
+    font-weight: 600;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-arrow {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+/* ==================== DROPDOWN DE USUARIO ==================== */
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--light-pink);
+    min-width: 280px;
+    z-index: 10001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.user-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-header {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+    border-radius: 13px 13px 0 0;
+    color: white;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dropdown-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.dropdown-avatar-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.user-details {
+    flex: 1;
+}
+
+.user-full-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+}
+
+.user-email {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin-bottom: 0.2rem;
+}
+
+.user-points {
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: var(--light-pink);
+    margin: 0;
+}
+
+.dropdown-menu {
+    padding: 0.5rem 0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.5rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.dropdown-item:hover {
+    background: var(--light-pink);
+    color: var(--primary-pink);
+}
+
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+    color: var(--primary-pink);
+}
+
+.dropdown-item span {
+    flex: 1;
+}
+
+.item-count {
+    background: var(--primary-pink);
+    color: white;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+.logout-item {
+    border-top: 1px solid var(--light-pink);
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    color: #ff4757;
+}
+
+.logout-item:hover {
+    background: rgba(255, 71, 87, 0.1);
+    color: #ff4757;
+}
+
+.logout-item i {
+    color: #ff4757;
+}
+
+/* ==================== ANIMACIONES ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .modal-content {
+        margin: 2% auto;
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .auth-section {
+        padding: 2rem 1.5rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .user-dropdown {
+        right: -10px;
+        min-width: 260px;
+    }
+    
+    .dropdown-header {
+        padding: 1rem;
+    }
+    
+    .user-info {
+        gap: 0.8rem;
+    }
+    
+    .dropdown-avatar,
+    .dropdown-avatar-placeholder {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .user-full-name {
+        font-size: 1rem;
+    }
+    
+    .user-email {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-section {
+        padding: 1.5rem 1rem;
+    }
+    
+    .auth-section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .login-btn {
+        padding: 0.9rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .form-group input {
+        padding: 0.9rem;
+    }
+    
+    .auth-submit-btn {
+        padding: 1rem;
+    }
+    
+    .user-dropdown {
+        right: -20px;
+        min-width: 240px;
+    }
+}
+
+/* ==================== ESTADOS DE CARGA ==================== */
+.loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== MEJORAS DE ACCESIBILIDAD ==================== */
+.auth-tab:focus,
+.login-btn:focus,
+.auth-submit-btn:focus,
+.form-group input:focus,
+.dropdown-item:focus {
+    outline: 2px solid var(--primary-pink);
+    outline-offset: 2px;
+}
+
+.checkbox-label:focus-within .checkmark {
+    outline: 2px solid var(--primary-pink);
+    outline-offset: 2px;
+}
+
+/* ==================== MODO OSCURO (OPCIONAL) ==================== */
+@media (prefers-color-scheme: dark) {
+    .modal {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+    
+    .modal-content {
+        background: #2a2a2a;
+        color: white;
+    }
+    
+    .auth-tab {
+        color: #ccc;
+    }
+    
+    .auth-tab.active {
+        background: #3a3a3a;
+        color: var(--primary-pink);
+    }
+    
+    .form-group input {
+        background: #3a3a3a;
+        border-color: #555;
+        color: white;
+    }
+    
+    .form-group input:focus {
+        background: #4a4a4a;
+    }
+    
+    .login-btn {
+        background: #3a3a3a;
+        border-color: #555;
+        color: white;
+    }
+    
+    .user-dropdown {
+        background: #2a2a2a;
+        border-color: #555;
+    }
+    
+    .dropdown-item {
+        color: white;
+    }
+    
+    .dropdown-item:hover {
+        background: #3a3a3a;
+    }
+}

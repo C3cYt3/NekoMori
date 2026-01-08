@@ -1,0 +1,105 @@
+/* Fix para cursores que bloquean clicks - NekoMori! */
+
+/* Remover cursores personalizados problemáticos */
+body {
+    cursor: default !important;
+}
+
+/* Asegurar que todos los elementos interactivos tengan cursor pointer normal */
+button, 
+a, 
+input[type="submit"], 
+.tab-btn, 
+.add-to-cart, 
+.cta-button,
+.view-btn,
+.user-btn,
+.favorite-btn,
+.login-btn,
+.google-login,
+.auth-tab,
+.auth-submit-btn,
+.close,
+select,
+input[type="checkbox"],
+input[type="radio"],
+.hamburger,
+.nav-menu a,
+.social-link,
+.menu-item,
+.product-card,
+.quantity-btn,
+.remove-item,
+.checkout-btn,
+.clear-cart-btn,
+.filters-toggle-btn,
+.sort-dropdown select,
+.promo-close {
+    cursor: pointer !important;
+}
+
+/* Asegurar que los elementos deshabilitados tengan cursor correcto */
+button:disabled,
+input:disabled,
+select:disabled,
+.quantity-btn:disabled {
+    cursor: not-allowed !important;
+}
+
+/* Asegurar que los inputs de texto tengan cursor text */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="search"],
+textarea {
+    cursor: text !important;
+}
+
+/* Fix específico para botones que no responden */
+.tab-btn,
+.view-btn,
+#login-btn,
+#favorites-btn,
+#cart-btn,
+.favorite-btn {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* Asegurar que no hay overlays bloqueando clicks */
+.tab-btn::before,
+.view-btn::before,
+.user-btn::before,
+.favorite-btn::before {
+    pointer-events: none !important;
+}
+
+/* Fix para elementos con pseudo-elementos que pueden bloquear */
+.tab-btn *,
+.view-btn *,
+.user-btn *,
+.favorite-btn * {
+    pointer-events: none !important;
+}
+
+/* Asegurar que los contenedores no bloqueen clicks */
+.category-tabs,
+.view-mode-toggle,
+.user-actions,
+.product-actions {
+    pointer-events: auto !important;
+}
+
+/* Debug: Resaltar elementos clickeables en desarrollo */
+/*
+.tab-btn:hover,
+.view-btn:hover,
+.user-btn:hover,
+.favorite-btn:hover {
+    outline: 2px solid red !important;
+    background: rgba(255, 0, 0, 0.1) !important;
+}
+*/

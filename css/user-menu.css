@@ -1,0 +1,321 @@
+/* User Menu Styles - NekoMori! */
+
+/* User Menu Button (when logged in) */
+.user-menu-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    padding: 0.8rem 1rem !important;
+    background: white !important;
+    border: 2px solid var(--primary-pink) !important;
+    border-radius: 25px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    min-width: 120px !important;
+}
+
+.user-menu-btn:hover {
+    background: var(--light-pink) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 15px rgba(232, 180, 203, 0.3) !important;
+}
+
+/* User Avatar */
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-pink);
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.user-avatar i {
+    font-size: 1.5rem;
+    color: var(--primary-pink);
+}
+
+/* User Name */
+.user-name {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Dropdown Arrow */
+.dropdown-arrow {
+    font-size: 0.8rem;
+    color: var(--primary-pink);
+    transition: transform 0.3s ease;
+    margin-left: auto;
+}
+
+/* User Dropdown */
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: white;
+    border: 2px solid var(--primary-pink);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    min-width: 280px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.user-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Dropdown Header */
+.dropdown-header {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+    border-radius: 13px 13px 0 0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dropdown-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.dropdown-avatar-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid white;
+}
+
+.dropdown-avatar-placeholder i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.user-details {
+    flex: 1;
+    color: white;
+}
+
+.user-full-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+}
+
+.user-email {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    word-break: break-word;
+}
+
+/* Dropdown Divider */
+.dropdown-divider {
+    height: 1px;
+    background: var(--light-pink);
+    margin: 0.5rem 0;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    padding: 0.5rem 0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.5rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.dropdown-item:hover {
+    background: var(--light-pink);
+    color: var(--primary-pink);
+    transform: translateX(5px);
+}
+
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+    color: var(--primary-pink);
+    font-size: 1rem;
+}
+
+.dropdown-item span {
+    flex: 1;
+    font-weight: 500;
+}
+
+/* Item Count Badge */
+.item-count {
+    background: var(--primary-pink);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Logout Item */
+.logout-item {
+    color: #ff4757 !important;
+}
+
+.logout-item:hover {
+    background: rgba(255, 71, 87, 0.1) !important;
+    color: #ff4757 !important;
+}
+
+.logout-item i {
+    color: #ff4757 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .user-dropdown {
+        right: -20px;
+        min-width: 260px;
+    }
+    
+    .user-name {
+        display: none;
+    }
+    
+    .user-menu-btn {
+        min-width: auto !important;
+        padding: 0.8rem !important;
+    }
+    
+    .dropdown-arrow {
+        margin-left: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .user-dropdown {
+        position: fixed;
+        top: 80px !important;
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+    }
+    
+    .dropdown-header {
+        padding: 1rem;
+    }
+    
+    .user-info {
+        gap: 0.8rem;
+    }
+    
+    .dropdown-avatar,
+    .dropdown-avatar-placeholder {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .user-full-name {
+        font-size: 1rem;
+    }
+    
+    .user-email {
+        font-size: 0.8rem;
+    }
+    
+    .dropdown-item {
+        padding: 1rem;
+    }
+}
+
+/* Animation for smooth transitions */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-dropdown.show {
+    animation: slideDown 0.3s ease;
+}
+
+/* Focus states for accessibility */
+.dropdown-item:focus {
+    outline: 2px solid var(--primary-pink);
+    outline-offset: -2px;
+    background: var(--light-pink);
+}
+
+.user-menu-btn:focus {
+    outline: 2px solid var(--primary-pink);
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .user-dropdown {
+        border-width: 3px;
+    }
+    
+    .dropdown-item:hover {
+        background: #000;
+        color: #fff;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .user-dropdown,
+    .dropdown-arrow,
+    .dropdown-item,
+    .user-menu-btn {
+        transition: none;
+    }
+    
+    .user-dropdown.show {
+        animation: none;
+    }
+}

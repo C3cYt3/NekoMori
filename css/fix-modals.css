@@ -1,0 +1,194 @@
+/* Fix para asegurar que los modales funcionen correctamente */
+
+/* Asegurar que los modales estén por encima de todo */
+.modal {
+    z-index: 10000 !important;
+    pointer-events: auto !important;
+}
+
+.modal-content {
+    z-index: 10001 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+}
+
+/* Asegurar que todos los botones dentro de modales funcionen */
+.modal button,
+.modal .auth-tab,
+.modal .close,
+.modal input,
+.modal select,
+.modal a {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 10002 !important;
+}
+
+/* Específicamente para botones de Google */
+.google-login {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    z-index: 10003 !important;
+}
+
+/* Tabs de autenticación */
+.auth-tab {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.auth-tab:hover {
+    background: rgba(232, 180, 203, 0.1) !important;
+}
+
+.auth-tab.active {
+    background: #E8B4CB !important;
+    color: white !important;
+}
+
+/* Botones de cerrar */
+.close {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    font-size: 28px !important;
+    font-weight: bold !important;
+    color: #aaa !important;
+    float: right !important;
+    line-height: 1 !important;
+}
+
+.close:hover,
+.close:focus {
+    color: #000 !important;
+    text-decoration: none !important;
+}
+
+/* Inputs dentro de modales */
+.modal input[type="text"],
+.modal input[type="email"],
+.modal input[type="password"],
+.modal input[type="tel"] {
+    pointer-events: auto !important;
+    cursor: text !important;
+}
+
+/* Checkboxes y radios */
+.modal input[type="checkbox"],
+.modal input[type="radio"] {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+/* Links dentro de modales */
+.modal a {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    color: #E8B4CB !important;
+    text-decoration: underline !important;
+}
+
+.modal a:hover {
+    color: #d4a5c7 !important;
+}
+
+/* Asegurar que las secciones de auth cambien correctamente */
+.auth-section {
+    display: none;
+}
+
+.auth-section.active {
+    display: block !important;
+}
+
+/* Fix para formularios */
+.modal form {
+    pointer-events: auto !important;
+}
+
+.modal .form-group {
+    pointer-events: auto !important;
+}
+
+/* Botones de submit */
+.auth-submit-btn {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    background: #E8B4CB !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 24px !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+}
+
+.auth-submit-btn:hover {
+    background: #d4a5c7 !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Fix para overlays de modales */
+.modal-overlay {
+    pointer-events: auto !important;
+}
+
+/* Asegurar que el fondo del modal cierre el modal */
+.modal {
+    background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Pero el contenido no debe cerrar el modal */
+.modal-content,
+.auth-modal,
+.checkout-content,
+.profile-content {
+    pointer-events: auto !important;
+}
+
+/* Fix específico para el sistema de login */
+.login-options {
+    pointer-events: auto !important;
+}
+
+.login-btn {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    margin: 8px 0 !important;
+    padding: 12px 20px !important;
+    border: 2px solid #E8B4CB !important;
+    background: white !important;
+    color: #5A5A5A !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+
+.login-btn:hover {
+    background: #E8B4CB !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Fix para dividers */
+.divider {
+    pointer-events: none !important;
+}
+
+/* Fix para labels */
+.modal label {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+/* Pero los checkbox labels sí deben ser clickeables */
+.checkbox-label {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}

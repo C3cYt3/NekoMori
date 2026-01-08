@@ -1,0 +1,386 @@
+{
+  "collections": {
+    "users": {
+      "description": "User profiles and data",
+      "fields": {
+        "uid": "string - Firebase Auth UID",
+        "email": "string - User email",
+        "displayName": "string - Full name",
+        "name": "string - First name",
+        "lastname": "string - Last name",
+        "photoURL": "string - Profile picture URL",
+        "phoneNumber": "string - Phone number",
+        "createdAt": "timestamp - Account creation date",
+        "lastLoginAt": "timestamp - Last login date",
+        "isActive": "boolean - Account status",
+        "kawaiiPoints": "number - Loyalty points",
+        "newsletterOptIn": "boolean - Newsletter subscription",
+        "addresses": "array - Shipping addresses",
+        "paymentMethods": "array - Saved payment methods",
+        "preferences": {
+          "language": "string - UI language",
+          "currency": "string - Preferred currency",
+          "notifications": "object - Notification settings"
+        }
+      },
+      "example": {
+        "uid": "abc123def456",
+        "email": "usuario@example.com",
+        "displayName": "María González",
+        "name": "María",
+        "lastname": "González",
+        "photoURL": "https://example.com/photo.jpg",
+        "phoneNumber": "+52123456789",
+        "createdAt": "2024-12-11T10:00:00Z",
+        "lastLoginAt": "2024-12-11T15:30:00Z",
+        "isActive": true,
+        "kawaiiPoints": 1250,
+        "newsletterOptIn": true,
+        "addresses": [
+          {
+            "id": "addr1",
+            "name": "Casa",
+            "street": "Calle Kawaii 123",
+            "city": "Ciudad Anime",
+            "state": "Estado",
+            "zipCode": "12345",
+            "country": "México",
+            "isDefault": true
+          }
+        ],
+        "paymentMethods": [
+          {
+            "id": "pm1",
+            "type": "card",
+            "last4": "1234",
+            "brand": "Visa",
+            "isDefault": true
+          }
+        ],
+        "preferences": {
+          "language": "es",
+          "currency": "MXN",
+          "notifications": {
+            "email": true,
+            "push": true,
+            "sms": false
+          }
+        }
+      }
+    },
+    "products": {
+      "description": "Product catalog",
+      "fields": {
+        "id": "string - Product ID",
+        "name": "string - Product name",
+        "description": "string - Product description",
+        "category": "string - Product category (manga, comics, music)",
+        "subcategory": "string - Product subcategory",
+        "price": "number - Product price",
+        "originalPrice": "number - Original price (for discounts)",
+        "currency": "string - Price currency",
+        "images": "array - Product images URLs",
+        "emoji": "string - Kawaii emoji representation",
+        "inStock": "boolean - Availability status",
+        "stock": "number - Available quantity",
+        "tags": "array - Search tags",
+        "rating": "number - Average rating",
+        "reviewCount": "number - Number of reviews",
+        "featured": "boolean - Featured product",
+        "createdAt": "timestamp - Product creation date",
+        "updatedAt": "timestamp - Last update date",
+        "metadata": "object - Additional product data"
+      },
+      "example": {
+        "id": "manga-naruto-vol1",
+        "name": "Manga Naruto Volumen 1",
+        "description": "El primer volumen del famoso manga Naruto de Masashi Kishimoto",
+        "category": "manga",
+        "subcategory": "shonen",
+        "price": 15.99,
+        "originalPrice": 19.99,
+        "currency": "USD",
+        "images": [
+          "https://example.com/naruto-vol1-cover.jpg",
+          "https://example.com/naruto-vol1-back.jpg"
+        ],
+        "emoji": "🍥",
+        "inStock": true,
+        "stock": 25,
+        "tags": ["naruto", "manga", "shonen", "ninja", "kishimoto"],
+        "rating": 4.8,
+        "reviewCount": 156,
+        "featured": true,
+        "createdAt": "2024-01-15T10:00:00Z",
+        "updatedAt": "2024-12-11T15:30:00Z",
+        "metadata": {
+          "author": "Masashi Kishimoto",
+          "publisher": "Shueisha",
+          "pages": 192,
+          "language": "Español",
+          "isbn": "978-1234567890"
+        }
+      }
+    },
+    "orders": {
+      "description": "Customer orders",
+      "fields": {
+        "id": "string - Order ID",
+        "userId": "string - Customer UID",
+        "userEmail": "string - Customer email",
+        "status": "string - Order status (pending, processing, shipped, delivered, cancelled)",
+        "items": "array - Ordered products",
+        "subtotal": "number - Items total",
+        "shipping": "number - Shipping cost",
+        "tax": "number - Tax amount",
+        "discount": "number - Discount amount",
+        "total": "number - Final total",
+        "currency": "string - Order currency",
+        "paymentMethod": "object - Payment information",
+        "shippingAddress": "object - Delivery address",
+        "billingAddress": "object - Billing address",
+        "trackingNumber": "string - Shipping tracking number",
+        "estimatedDelivery": "timestamp - Estimated delivery date",
+        "createdAt": "timestamp - Order creation date",
+        "updatedAt": "timestamp - Last update date",
+        "notes": "string - Order notes"
+      },
+      "example": {
+        "id": "NK240001",
+        "userId": "abc123def456",
+        "userEmail": "usuario@example.com",
+        "status": "shipped",
+        "items": [
+          {
+            "productId": "manga-naruto-vol1",
+            "name": "Manga Naruto Volumen 1",
+            "price": 15.99,
+            "quantity": 2,
+            "emoji": "🍥"
+          },
+          {
+            "productId": "stickers-kawaii-pack",
+            "name": "Pack Stickers Kawaii",
+            "price": 8.50,
+            "quantity": 1,
+            "emoji": "✨"
+          }
+        ],
+        "subtotal": 40.48,
+        "shipping": 5.00,
+        "tax": 3.24,
+        "discount": 4.05,
+        "total": 44.67,
+        "currency": "USD",
+        "paymentMethod": {
+          "type": "card",
+          "last4": "1234",
+          "brand": "Visa"
+        },
+        "shippingAddress": {
+          "name": "María González",
+          "street": "Calle Kawaii 123",
+          "city": "Ciudad Anime",
+          "state": "Estado",
+          "zipCode": "12345",
+          "country": "México"
+        },
+        "billingAddress": {
+          "name": "María González",
+          "street": "Calle Kawaii 123",
+          "city": "Ciudad Anime",
+          "state": "Estado",
+          "zipCode": "12345",
+          "country": "México"
+        },
+        "trackingNumber": "NK123456789",
+        "estimatedDelivery": "2024-12-15T18:00:00Z",
+        "createdAt": "2024-12-10T14:30:00Z",
+        "updatedAt": "2024-12-11T09:15:00Z",
+        "notes": "Entregar en horario de oficina"
+      }
+    },
+    "reviews": {
+      "description": "Product reviews and ratings",
+      "fields": {
+        "id": "string - Review ID",
+        "userId": "string - Reviewer UID",
+        "userName": "string - Reviewer name",
+        "userEmail": "string - Reviewer email",
+        "productId": "string - Product ID",
+        "productName": "string - Product name",
+        "orderId": "string - Related order ID",
+        "rating": "number - Rating (1-5)",
+        "title": "string - Review title",
+        "comment": "string - Review text",
+        "images": "array - Review images",
+        "helpful": "number - Helpful votes",
+        "verified": "boolean - Verified purchase",
+        "approved": "boolean - Admin approval status",
+        "createdAt": "timestamp - Review creation date",
+        "approvedAt": "timestamp - Admin approval date"
+      },
+      "example": {
+        "id": "rev123",
+        "userId": "abc123def456",
+        "userName": "María González",
+        "userEmail": "usuario@example.com",
+        "productId": "manga-naruto-vol1",
+        "productName": "Manga Naruto Volumen 1",
+        "orderId": "NK240001",
+        "rating": 5,
+        "title": "¡Excelente manga!",
+        "comment": "La calidad es increíble y llegó en perfecto estado. Muy recomendado para fans de Naruto.",
+        "images": [
+          "https://example.com/review-photo1.jpg"
+        ],
+        "helpful": 12,
+        "verified": true,
+        "approved": true,
+        "createdAt": "2024-12-11T16:00:00Z",
+        "approvedAt": "2024-12-11T16:30:00Z"
+      }
+    },
+    "coupons": {
+      "description": "Discount coupons",
+      "fields": {
+        "id": "string - Coupon ID",
+        "code": "string - Coupon code",
+        "type": "string - Discount type (percentage, fixed)",
+        "value": "number - Discount value",
+        "minAmount": "number - Minimum order amount",
+        "maxDiscount": "number - Maximum discount amount",
+        "usageLimit": "number - Usage limit per user",
+        "totalUsageLimit": "number - Total usage limit",
+        "usedCount": "number - Times used",
+        "validFrom": "timestamp - Valid from date",
+        "validUntil": "timestamp - Expiration date",
+        "isActive": "boolean - Coupon status",
+        "applicableCategories": "array - Applicable product categories",
+        "createdAt": "timestamp - Creation date"
+      },
+      "example": {
+        "id": "coup123",
+        "code": "KAWAII10",
+        "type": "percentage",
+        "value": 10,
+        "minAmount": 50,
+        "maxDiscount": 20,
+        "usageLimit": 1,
+        "totalUsageLimit": 1000,
+        "usedCount": 245,
+        "validFrom": "2024-12-01T00:00:00Z",
+        "validUntil": "2024-12-31T23:59:59Z",
+        "isActive": true,
+        "applicableCategories": ["manga", "comics"],
+        "createdAt": "2024-11-25T10:00:00Z"
+      }
+    },
+    "analytics": {
+      "description": "Analytics and metrics",
+      "fields": {
+        "date": "string - Date (YYYY-MM-DD)",
+        "visitors": "number - Unique visitors",
+        "pageViews": "number - Total page views",
+        "orders": "number - Orders placed",
+        "revenue": "number - Revenue generated",
+        "topProducts": "array - Most viewed/sold products",
+        "topCategories": "array - Most popular categories",
+        "conversionRate": "number - Conversion rate",
+        "averageOrderValue": "number - Average order value",
+        "bounceRate": "number - Bounce rate",
+        "sessionDuration": "number - Average session duration"
+      },
+      "example": {
+        "date": "2024-12-11",
+        "visitors": 1250,
+        "pageViews": 3750,
+        "orders": 45,
+        "revenue": 1890.50,
+        "topProducts": [
+          {
+            "productId": "manga-naruto-vol1",
+            "name": "Manga Naruto Volumen 1",
+            "views": 156,
+            "sales": 12
+          }
+        ],
+        "topCategories": [
+          {
+            "category": "manga",
+            "views": 890,
+            "sales": 25
+          }
+        ],
+        "conversionRate": 3.6,
+        "averageOrderValue": 42.01,
+        "bounceRate": 0.35,
+        "sessionDuration": 245
+      }
+    },
+    "settings": {
+      "description": "System configuration",
+      "fields": {
+        "storeName": "string - Store name",
+        "contactEmail": "string - Contact email",
+        "currency": "string - Default currency",
+        "freeShippingThreshold": "number - Free shipping minimum",
+        "standardShippingCost": "number - Standard shipping cost",
+        "pointsPerPeso": "number - Kawaii points per peso spent",
+        "pointsPerReview": "number - Points for writing reviews",
+        "taxRate": "number - Tax rate",
+        "maintenanceMode": "boolean - Maintenance mode status",
+        "featuredCategories": "array - Featured categories",
+        "socialLinks": "object - Social media links",
+        "updatedAt": "timestamp - Last update"
+      },
+      "example": {
+        "storeName": "NekoMori!",
+        "contactEmail": "contacto@nekomori.com",
+        "currency": "MXN",
+        "freeShippingThreshold": 500,
+        "standardShippingCost": 50,
+        "pointsPerPeso": 1,
+        "pointsPerReview": 25,
+        "taxRate": 0.08,
+        "maintenanceMode": false,
+        "featuredCategories": ["manga", "comics", "music"],
+        "socialLinks": {
+          "instagram": "https://www.instagram.com/n3komori/",
+          "facebook": "https://www.facebook.com/share/1DCC3S5guJ/",
+          "tiktok": "https://www.tiktok.com/@n3kom0ri"
+        },
+        "updatedAt": "2024-12-11T10:00:00Z"
+      }
+    }
+  },
+  "security_rules": {
+    "description": "Firestore security rules for NekoMori",
+    "rules": "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    // Users can read and write their own data\n    match /users/{userId} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    \n    // Products are readable by all, writable by admin only\n    match /products/{productId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.admin == true;\n    }\n    \n    // Orders are readable/writable by owner and admin\n    match /orders/{orderId} {\n      allow read, write: if request.auth != null && \n        (request.auth.uid == resource.data.userId || request.auth.token.admin == true);\n      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;\n    }\n    \n    // Reviews are readable by all, writable by authenticated users\n    match /reviews/{reviewId} {\n      allow read: if true;\n      allow create: if request.auth != null;\n      allow update, delete: if request.auth != null && \n        (request.auth.uid == resource.data.userId || request.auth.token.admin == true);\n    }\n    \n    // Coupons are readable by all, writable by admin only\n    match /coupons/{couponId} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.admin == true;\n    }\n    \n    // Analytics and settings are admin only\n    match /analytics/{document} {\n      allow read, write: if request.auth != null && request.auth.token.admin == true;\n    }\n    \n    match /settings/{document} {\n      allow read: if true;\n      allow write: if request.auth != null && request.auth.token.admin == true;\n    }\n  }\n}"
+  },
+  "indexes": {
+    "description": "Firestore composite indexes needed for queries",
+    "indexes": [
+      {
+        "collectionGroup": "products",
+        "queryScope": "COLLECTION",
+        "fields": [
+          {"fieldPath": "category", "order": "ASCENDING"},
+          {"fieldPath": "featured", "order": "DESCENDING"},
+          {"fieldPath": "createdAt", "order": "DESCENDING"}
+        ]
+      },
+      {
+        "collectionGroup": "orders",
+        "queryScope": "COLLECTION", 
+        "fields": [
+          {"fieldPath": "userId", "order": "ASCENDING"},
+          {"fieldPath": "createdAt", "order": "DESCENDING"}
+        ]
+      },
+      {
+        "collectionGroup": "reviews",
+        "queryScope": "COLLECTION",
+        "fields": [
+          {"fieldPath": "productId", "order": "ASCENDING"},
+          {"fieldP

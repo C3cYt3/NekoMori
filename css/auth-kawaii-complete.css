@@ -1,0 +1,748 @@
+/* NekoMori Kawaii Authentication Styles */
+
+/* SOBRESCRIBIR SOLO EL MODAL DE LOGIN ANTERIOR - ESPECÍFICO */
+#login-modal {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+}
+
+/* Solo auth-modal que esté dentro de login-modal */
+#login-modal .auth-modal {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Modal overlay kawaii - PRIORIDAD ALTA PERO NO MÁXIMA */
+.kawaii-auth-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 10000 !important;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.kawaii-auth-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.kawaii-auth-modal.closing {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.kawaii-auth-overlay {
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Modal content */
+.kawaii-auth-content {
+    background: linear-gradient(135deg, #FFE4E6 0%, #FFC0CB 50%, #FFB6C1 100%);
+    border-radius: 30px;
+    max-width: 450px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 80px rgba(255, 182, 193, 0.4);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    animation: modalSlideIn 0.4s ease;
+    scrollbar-width: thin;
+    scrollbar-color: #FFB6C1 transparent;
+}
+
+.kawaii-auth-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.kawaii-auth-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.kawaii-auth-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+    border-radius: 10px;
+}
+
+/* Decoraciones kawaii */
+.kawaii-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 30px;
+}
+
+.kawaii-heart {
+    position: absolute;
+    top: 20px;
+    right: 60px;
+    font-size: 20px;
+    color: rgba(255, 105, 180, 0.6);
+    animation: float 3s ease-in-out infinite;
+}
+
+.kawaii-star {
+    position: absolute;
+    top: 50px;
+    left: 30px;
+    font-size: 16px;
+    color: rgba(255, 215, 0, 0.7);
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+.kawaii-flower {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    font-size: 18px;
+    animation: rotate 4s linear infinite;
+}
+
+/* Botón de cerrar */
+.kawaii-auth-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    color: #FF69B4;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.kawaii-auth-close:hover {
+    background: rgba(255, 105, 180, 0.2);
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+/* Header */
+.kawaii-auth-header {
+    text-align: center;
+    padding: 40px 30px 20px 30px;
+    position: relative;
+}
+
+.kawaii-auth-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px auto;
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.3);
+    border: 4px solid rgba(255, 255, 255, 0.5);
+    animation: avatarPulse 3s ease-in-out infinite;
+}
+
+.avatar-placeholder {
+    font-size: 24px;
+    color: white;
+    font-weight: bold;
+}
+
+.kawaii-auth-header h2 {
+    color: #8B4B8C;
+    font-size: 2em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #FF69B4, #8B4B8C, #FFB6C1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.kawaii-auth-header p {
+    color: #B8860B;
+    font-size: 1em;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+/* Tabs */
+.kawaii-auth-tabs {
+    display: flex;
+    margin: 0 30px 30px 30px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    padding: 5px;
+    border: 2px solid rgba(255, 182, 193, 0.2);
+}
+
+.kawaii-tab {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8B4B8C;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.kawaii-tab.active {
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    transform: translateY(-2px);
+}
+
+.kawaii-tab:not(.active):hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* Tab content */
+.kawaii-tab-content {
+    display: none;
+    padding: 0 30px 30px 30px;
+}
+
+.kawaii-tab-content.active {
+    display: block;
+    animation: fadeInUp 0.3s ease;
+}
+
+/* Social login buttons */
+.kawaii-social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.kawaii-social-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(255, 182, 193, 0.3);
+    border-radius: 20px;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.kawaii-social-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.kawaii-social-btn:hover::before {
+    left: 100%;
+}
+
+.kawaii-social-btn.google {
+    color: #4285f4;
+    border-color: rgba(66, 133, 244, 0.3);
+}
+
+.kawaii-social-btn.google:hover {
+    background: rgba(66, 133, 244, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(66, 133, 244, 0.2);
+}
+
+.kawaii-social-btn.phone {
+    color: #FF69B4;
+    border-color: rgba(255, 105, 180, 0.3);
+}
+
+.kawaii-social-btn.phone:hover {
+    background: rgba(255, 105, 180, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+}
+
+.btn-sparkle {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 12px;
+    opacity: 0.7;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Divider */
+.kawaii-divider {
+    position: relative;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.kawaii-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.5), transparent);
+}
+
+.kawaii-divider span {
+    background: linear-gradient(135deg, #FFE4E6, #FFC0CB);
+    padding: 0 20px;
+    color: #8B4B8C;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* Form styles */
+.kawaii-email-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.kawaii-input-group {
+    position: relative;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(255, 182, 193, 0.3);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.kawaii-input-group::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #FF69B4, #FFB6C1);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.kawaii-input-group.focused {
+    border-color: rgba(255, 105, 180, 0.5);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+}
+
+.kawaii-input-group.focused::before {
+    width: 100%;
+}
+
+.kawaii-input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #FF69B4;
+    font-size: 16px;
+    z-index: 2;
+}
+
+.kawaii-input-group input {
+    width: 100%;
+    padding: 15px 15px 15px 50px;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    color: #8B4B8C;
+    font-weight: 500;
+    outline: none;
+}
+
+.kawaii-input-group input::placeholder {
+    color: rgba(139, 75, 140, 0.5);
+    font-weight: 400;
+}
+
+.kawaii-input-group label {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(139, 75, 140, 0.7);
+    font-size: 14px;
+    font-weight: 500;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 0 5px;
+    border-radius: 5px;
+}
+
+.kawaii-input-group.focused label,
+.kawaii-input-group.filled label {
+    top: -8px;
+    left: 45px;
+    font-size: 12px;
+    color: #FF69B4;
+    font-weight: 600;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #FF69B4;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.password-toggle:hover {
+    background: rgba(255, 105, 180, 0.1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Form options */
+.kawaii-form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.kawaii-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #8B4B8C;
+    font-weight: 500;
+}
+
+.kawaii-checkbox input {
+    display: none;
+}
+
+.kawaii-checkbox .checkmark {
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(255, 182, 193, 0.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: transparent;
+    transition: all 0.3s ease;
+}
+
+.kawaii-checkbox input:checked + .checkmark {
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    border-color: #FF69B4;
+    color: white;
+    transform: scale(1.1);
+}
+
+.kawaii-link {
+    color: #FF69B4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.kawaii-link:hover {
+    color: #8B4B8C;
+    text-decoration: underline;
+}
+
+/* Submit button */
+.kawaii-submit-btn {
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.3);
+}
+
+.kawaii-submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.kawaii-submit-btn:hover::before {
+    left: 100%;
+}
+
+.kawaii-submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+    background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+}
+
+.kawaii-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-loading {
+    display: none;
+}
+
+/* Footer */
+.kawaii-auth-footer {
+    text-align: center;
+    padding: 20px 30px 30px 30px;
+    border-top: 1px solid rgba(255, 182, 193, 0.2);
+    margin-top: 20px;
+}
+
+.kawaii-auth-footer p {
+    color: #B8860B;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* User avatar in header */
+.user-avatar-small {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.user-avatar-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-avatar-small .avatar-placeholder {
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes avatarPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2) rotate(10deg); }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .kawaii-auth-content {
+        max-width: 95%;
+        margin: 10px;
+        border-radius: 25px;
+    }
+    
+    .kawaii-auth-header {
+        padding: 30px 20px 15px 20px;
+    }
+    
+    .kawaii-auth-header h2 {
+        font-size: 1.7em;
+    }
+    
+    .kawaii-auth-tabs,
+    .kawaii-tab-content,
+    .kawaii-auth-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .kawaii-tab {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+    
+    .kawaii-social-btn {
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+    
+    .kawaii-input-group input {
+        padding: 12px 12px 12px 45px;
+        font-size: 15px;
+    }
+    
+    .kawaii-form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .kawaii-auth-overlay {
+        padding: 10px;
+    }
+    
+    .kawaii-auth-content {
+        max-width: 100%;
+        max-height: 95vh;
+    }
+    
+    .kawaii-auth-header {
+        padding: 25px 15px 10px 15px;
+    }
+    
+    .kawaii-auth-avatar {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 15px;
+    }
+    
+    .avatar-placeholder {
+        font-size: 18px;
+    }
+    
+    .kawaii-auth-header h2 {
+        font-size: 1.5em;
+    }
+    
+    .kawaii-auth-tabs,
+    .kawaii-tab-content,
+    .kawaii-auth-footer {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .kawaii-decorations {
+        display: none;
+    }
+}

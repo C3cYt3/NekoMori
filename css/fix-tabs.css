@@ -1,0 +1,145 @@
+/* Fix para asegurar que todos los tabs tengan la misma estética ૮₍ ´• ˕ •` ₎ა */
+
+.category-tabs {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 1.5rem !important;
+    margin-bottom: 4rem !important;
+    flex-wrap: wrap !important;
+    padding: 1rem 2rem !important;
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-radius: 50px !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 6px 25px rgba(232, 180, 203, 0.12) !important;
+    max-width: 800px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.tab-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 2px solid transparent !important;
+    color: var(--primary-pink) !important;
+    padding: 1rem 2rem !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    min-width: 130px !important;
+    justify-content: center !important;
+    font-size: 0.95rem !important;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.1) !important;
+    backdrop-filter: blur(5px) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+}
+
+.tab-btn::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent) !important;
+    transition: left 0.5s !important;
+}
+
+.tab-btn:hover::before {
+    left: 100% !important;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink)) !important;
+    color: white !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(255, 182, 193, 0.4) !important;
+    border-color: var(--primary-pink) !important;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink)) !important;
+    box-shadow: 0 6px 20px rgba(255, 182, 193, 0.3) !important;
+    color: white !important;
+}
+
+.tab-icon {
+    font-size: 1.2rem !important;
+    display: inline-block !important;
+}
+
+.tab-text {
+    font-size: 1rem !important;
+    display: inline-block !important;
+}
+
+/* Asegurar que el botón de música tenga la misma estética */
+.tab-btn[data-category="music"] {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 2px solid transparent !important;
+    color: var(--primary-pink) !important;
+    padding: 1rem 2rem !important;
+    border-radius: 25px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    min-width: 130px !important;
+    justify-content: center !important;
+    font-size: 0.95rem !important;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.1) !important;
+    backdrop-filter: blur(5px) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+}
+
+.tab-btn[data-category="music"]:hover,
+.tab-btn[data-category="music"].active {
+    background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink)) !important;
+    color: white !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(255, 182, 193, 0.4) !important;
+    border-color: var(--primary-pink) !important;
+}
+
+.tab-btn[data-category="music"] .tab-icon {
+    font-size: 1.2rem !important;
+    display: inline-block !important;
+}
+
+.tab-btn[data-category="music"] .tab-text {
+    font-size: 1rem !important;
+    display: inline-block !important;
+}
+
+/* Animaciones para los productos */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Asegurar que los mensajes se vean bien */
+.message {
+    font-family: 'Nunito', sans-serif !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    padding: 12px 20px !important;
+    margin-bottom: 10px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}

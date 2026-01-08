@@ -1,0 +1,240 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Función para verificar si el usuario está autenticado
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Función para verificar si es el propietario del documento
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Función para verificar si es administrador
+    function isAdmin() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    
+    // Función para validar datos de usuario
+    function isValidUserData() {
+      return request.resource.data.keys().hasAll(['email', 'displayName']) &&
+             request.resource.data.email is string &&
+             request.resource.data.displayName is string &&
+             request.resource.data.email.size() <= 254 &&
+             request.resource.data.displayName.size() <= 100;
+    }
+    
+    // Función para validar datos de producto
+    function isValidProductData() {
+      return request.resource.data.keys().hasAll(['name', 'price', 'category']) &&
+             request.resource.data.name is string &&
+             request.resource.data.price is number &&
+             request.resource.data.category in ['manga', 'comics', 'music'] &&
+             request.resource.data.price >= 0 &&
+             request.resource.data.price <= 1000;
+    }
+    
+    // Función para validar datos de pedido
+    function isValidOrderData() {
+      return request.resource.data.keys().hasAll(['userId', 'items', 'total']) &&
+             request.resource.data.userId is string &&
+             request.resource.data.items is list &&
+             request.resource.data.total is number &&
+             request.resource.data.total >= 0 &&
+             request.resource.data.total <= 10000 &&
+             request.resource.data.items.size() <= 50;
+    }
+    
+    // === REGLAS PARA USUARIOS ===
+    match /users/{userId} {
+      // Leer: solo el propietario o admin
+      allow read: if isOwner(userId) || isAdmin();
+      
+      // Crear: solo usuarios autenticados para su propio documento
+      allow create: if isOwner(userId) && isValidUserData();
+      
+      // Actualizar: solo el propietario con datos válidos
+      allow update: if isOwner(userId) && isValidUserData() &&
+                    !('uid' in request.resource.data.diff(resource.data).affectedKeys());
+      
+      // Eliminar: solo admin
+      allow delete: if isAdmin();
+    }
+    
+    // === REGLAS PARA PRODUCTOS ===
+    match /products/{productId} {
+      // Leer: todos pueden leer productos
+      allow read: if true;
+      
+      // Crear/Actualizar/Eliminar: solo admin
+      allow create, update: if isAdmin() && isValidProductData();
+      allow delete: if isAdmin();
+    }
+    
+    // === REGLAS PARA INVENTARIO ===
+    match /inventory/{productId} {
+      // Leer: todos pueden leer inventario
+      allow read: if true;
+      
+      // Crear/Actualizar: solo admin o sistema automatizado
+      allow create, update: if isAdmin() || 
+                            (isAuthenticated() && 
+                             request.resource.data.keys().hasOnly(['reserved', 'lastUpdated']) &&
+                             request.resource.data.reserved is number &&
+                             request.resource.data.reserved >= 0);
+      
+      // Eliminar: solo admin
+      allow delete: if isAdmin();
+    }
+    
+    // === REGLAS PARA PEDIDOS ===
+    match /orders/{orderId} {
+      // Leer: propietario del pedido o admin
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      
+      // Crear: usuarios autenticados con datos válidos
+      allow create: if isAuthenticated() && 
+                    isValidOrderData() &&
+                    request.resource.data.userId == request.auth.uid;
+      
+      // Actualizar: solo admin (para cambiar estados)
+      allow update: if isAdmin() &&
+                    request.resource.data.keys().hasOnly(['status', 'updatedAt', 'trackingNumber']);
+      
+      // Eliminar: solo admin
+      allow delete: if isAdmin();
+    }
+    
+    // === REGLAS PARA ENVÍOS ===
+    match /shipments/{shipmentId} {
+      // Leer: propietario del pedido asociado o admin
+      allow read: if isAdmin() || 
+                  (isAuthenticated() && 
+                   exists(/databases/$(database)/documents/orders/$(resource.data.orderId)) &&
+                   get(/databases/$(database)/documents/orders/$(resource.data.orderId)).data.userId == request.auth.uid);
+      
+      // Crear/Actualizar: solo admin o sistema automatizado
+      allow create, update: if isAdmin();
+      
+      // Eliminar: solo admin
+      allow delete: if isAdmin();
+    }
+    
+    // === REGLAS PARA RESEÑAS ===
+    match /reviews/{reviewId} {
+      // Leer: todos pueden leer reseñas aprobadas, propietario puede leer las suyas
+      allow read: if resource.data.approved == true || 
+                  isOwner(resource.data.userId) || 
+                  isAdmin();
+      
+      // Crear: usuarios autenticados
+      allow create: if isAuthenticated() && 
+                    request.resource.data.userId == request.auth.uid &&
+                    request.resource.data.rating is number &&
+                    request.resource.data.rating >= 1 &&
+                    request.resource.data.rating <= 5 &&
+                    request.resource.data.comment.size() <= 1000;
+      
+      // Actualizar: solo admin (para aprobar/rechazar)
+      allow update: if isAdmin() &&
+                    request.resource.data.keys().hasOnly(['approved', 'approvedAt']);
+      
+      // Eliminar: propietario o admin
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+    
+    // === REGLAS PARA PERFILES DE USUARIO ===
+    match /user_profiles/{userId} {
+      // Leer/Escribir: solo el propietario
+      allow read, write: if isOwner(userId);
+    }
+    
+    // === REGLAS PARA COMPORTAMIENTO DE USUARIO ===
+    match /user_behavior/{behaviorId} {
+      // Leer: propietario o admin
+      allow read: if isOwner(resource.data.userId) || isAdmin();
+      
+      // Crear: usuarios autenticados para su propio comportamiento
+      allow create: if isAuthenticated() && 
+                    request.resource.data.userId == request.auth.uid;
+      
+      // No se permite actualizar o eliminar comportamiento
+      allow update, delete: if false;
+    }
+    
+    // === REGLAS PARA NOTIFICACIONES ===
+    match /user_notifications/{notificationId} {
+      // Leer: propietario de la notificación
+      allow read: if isOwner(resource.data.userId);
+      
+      // Crear: sistema (admin)
+      allow create: if isAdmin();
+      
+      // Actualizar: propietario (solo para marcar como leída)
+      allow update: if isOwner(resource.data.userId) &&
+                    request.resource.data.keys().hasOnly(['read', 'readAt']);
+      
+      // Eliminar: propietario o admin
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+    
+    // === REGLAS PARA INCIDENTES DE SEGURIDAD ===
+    match /security_incidents/{incidentId} {
+      // Leer: solo admin
+      allow read: if isAdmin();
+      
+      // Crear: cualquier usuario autenticado (para reportar)
+      allow create: if isAuthenticated();
+      
+      // No se permite actualizar o eliminar
+      allow update, delete: if false;
+    }
+    
+    // === REGLAS PARA NOTIFICACIONES DE ADMIN ===
+    match /admin_notifications/{notificationId} {
+      // Solo admin puede leer/escribir
+      allow read, write: if isAdmin();
+    }
+    
+    // === REGLAS PARA REÓRDENES ===
+    match /reorders/{reorderId} {
+      // Solo admin puede leer/escribir
+      allow read, write: if isAdmin();
+    }
+    
+    // === REGLAS PARA MOVIMIENTOS DE INVENTARIO ===
+    match /inventory_movements/{movementId} {
+      // Leer: solo admin
+      allow read: if isAdmin();
+      
+      // Crear: admin o sistema automatizado
+      allow create: if isAdmin() || 
+                    (isAuthenticated() && 
+                     request.resource.data.keys().hasAll(['productId', 'type', 'quantity', 'timestamp']));
+      
+      // No se permite actualizar o eliminar
+      allow update, delete: if false;
+    }
+    
+    // === REGLAS PARA ADMINISTRADORES ===
+    match /admins/{adminId} {
+      // Solo admin existentes pueden leer/escribir
+      allow read, write: if isAdmin();
+    }
+    
+    // === REGLAS PARA CARRITOS (LEGACY) ===
+    match /carts/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+    
+    // === REGLAS POR DEFECTO ===
+    // Denegar acceso a cualquier otra colección no especificada
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

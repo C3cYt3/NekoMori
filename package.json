@@ -1,0 +1,41 @@
+{
+  "name": "nekomori",
+  "version": "1.0.0",
+  "description": "Tienda online moderna de manga, comics y música japonesa ♡",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build process needed for static site'",
+    "deploy": "gh-pages -d .",
+    "test": "echo 'No tests specified'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/C3cYt3/NekoMori.git"
+  },
+  "keywords": [
+    "manga",
+    "comics",
+    "japanese-music",
+    "modern",
+    "ecommerce",
+    "sakura",
+    "anime",
+    "j-pop",
+    "harajuku",
+    "otaku"
+  ],
+  "author": "NekoMori Team",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/C3cYt3/NekoMori/issues"
+  },
+  "homepage": "https://c3cyt3.github.io/NekoMori/",
+  "devDependencies": {
+    "gh-pages": "^6.1.0"
+  },
+  "dependencies": {
+    "firebase": "^10.7.1"
+  }
+}

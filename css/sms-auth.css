@@ -1,0 +1,341 @@
+/* NekoMori SMS Authentication Styles */
+
+.sms-login-section {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.auth-divider {
+    position: relative;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.auth-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 182, 193, 0.3);
+}
+
+.auth-divider span {
+    background: linear-gradient(135deg, #FFE4E6, #FFC0CB);
+    padding: 0 15px;
+    color: #8B4B8C;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.sms-login-btn {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.sms-login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+    background: linear-gradient(135deg, #FF8E8E, #FF6B6B);
+}
+
+/* Modal de SMS */
+.sms-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+}
+
+.sms-modal-content {
+    background: linear-gradient(135deg, #FFE4E6, #FFC0CB);
+    border-radius: 20px;
+    max-width: 400px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 107, 107, 0.3);
+}
+
+.sms-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 2px solid rgba(255, 107, 107, 0.2);
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 17px 17px 0 0;
+}
+
+.sms-modal-header h3 {
+    margin: 0;
+    color: #FF6B6B;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.sms-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #FF6B6B;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.sms-modal-close:hover {
+    background: rgba(255, 107, 107, 0.2);
+    transform: rotate(90deg);
+}
+
+.sms-modal-body {
+    padding: 30px;
+}
+
+/* Pasos del SMS */
+.sms-step {
+    text-align: center;
+}
+
+.sms-icon {
+    font-size: 3em;
+    color: #FF6B6B;
+    margin-bottom: 15px;
+}
+
+.sms-icon.success {
+    color: #4CAF50;
+}
+
+.sms-step h4 {
+    color: #8B4B8C;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.sms-step p {
+    color: #B8860B;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+/* Input de teléfono */
+.phone-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.country-code {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    border-radius: 15px;
+    padding: 12px;
+    font-size: 14px;
+    color: #8B4B8C;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 80px;
+}
+
+.country-code:focus {
+    outline: none;
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+#phone-number {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    border-radius: 15px;
+    padding: 12px 15px;
+    font-size: 16px;
+    color: #8B4B8C;
+    font-weight: 600;
+}
+
+#phone-number:focus {
+    outline: none;
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+#phone-number::placeholder {
+    color: #B8860B;
+    opacity: 0.6;
+}
+
+/* Input de código de verificación */
+.verification-code-input {
+    margin-bottom: 20px;
+}
+
+#verification-code {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    font-size: 24px;
+    color: #8B4B8C;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 5px;
+    width: 100%;
+    max-width: 200px;
+}
+
+#verification-code:focus {
+    outline: none;
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+#verification-code::placeholder {
+    color: #B8860B;
+    opacity: 0.6;
+    letter-spacing: 3px;
+}
+
+/* Botones */
+.sms-send-btn,
+.sms-verify-btn {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.sms-send-btn:hover,
+.sms-verify-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.sms-send-btn:disabled,
+.sms-verify-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.sms-resend-btn {
+    background: none;
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    color: #FF6B6B;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.sms-resend-btn:hover {
+    background: rgba(255, 107, 107, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Estados de carga */
+.sms-loading {
+    color: #FF6B6B;
+    font-weight: 600;
+    margin: 15px 0;
+}
+
+.sms-loading i {
+    margin-right: 8px;
+}
+
+/* Mensajes de error y éxito */
+.sms-error {
+    background: rgba(244, 67, 54, 0.1);
+    border: 2px solid rgba(244, 67, 54, 0.3);
+    color: #d32f2f;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sms-success {
+    background: rgba(76, 175, 80, 0.1);
+    border: 2px solid rgba(76, 175, 80, 0.3);
+    color: #388e3c;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .sms-modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .sms-modal-body {
+        padding: 20px;
+    }
+    
+    .phone-input-group {
+        flex-direction: column;
+    }
+    
+    .country-code {
+        min-width: auto;
+    }
+    
+    #verification-code {
+        font-size: 20px;
+        letter-spacing: 3px;
+    }
+}

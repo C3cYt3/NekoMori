@@ -1,0 +1,209 @@
+/* Kawaii View Buttons - NekoMori! Style */
+
+/* View Mode Toggle Container */
+.view-mode-toggle {
+    display: flex !important;
+    gap: 8px !important;
+    background: linear-gradient(135deg, #ffeef8 0%, #f0f8ff 100%) !important;
+    padding: 6px !important;
+    border-radius: 25px !important;
+    border: 2px solid #ffb6c1 !important;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.2) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.view-mode-toggle::before {
+    content: '🌸';
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    opacity: 0.6;
+    animation: sparkleLeft 3s ease-in-out infinite;
+}
+
+.view-mode-toggle::after {
+    content: '✨';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    opacity: 0.6;
+    animation: sparkleRight 3s ease-in-out infinite 1.5s;
+}
+
+/* View Buttons */
+.view-btn {
+    background: transparent !important;
+    border: none !important;
+    padding: 10px 15px !important;
+    border-radius: 20px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    font-size: 16px !important;
+    color: #d63384 !important;
+    font-weight: 600 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    min-width: 45px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.view-btn:hover {
+    background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 100%) !important;
+    color: #d63384 !important;
+    transform: translateY(-2px) scale(1.05) !important;
+    box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4) !important;
+}
+
+.view-btn.active {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%) !important;
+    color: white !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5) !important;
+    position: relative !important;
+}
+
+.view-btn.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+.view-btn i {
+    font-size: 14px !important;
+    transition: all 0.3s ease !important;
+}
+
+.view-btn:hover i {
+    transform: scale(1.2) !important;
+}
+
+.view-btn.active i {
+    transform: scale(1.1) !important;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5)) !important;
+}
+
+/* Specific icons styling */
+.view-btn[data-view="grid"] i::before {
+    content: '⊞' !important;
+    font-family: inherit !important;
+    font-style: normal !important;
+}
+
+.view-btn[data-view="list"] i::before {
+    content: '☰' !important;
+    font-family: inherit !important;
+    font-style: normal !important;
+}
+
+/* Alternative kawaii icons */
+.view-btn[data-view="grid"]::after {
+    content: '🌸';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    font-size: 8px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.view-btn[data-view="list"]::after {
+    content: '✨';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    font-size: 8px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.view-btn.active::after {
+    opacity: 1 !important;
+    animation: twinkle 1.5s ease-in-out infinite !important;
+}
+
+/* Animations */
+@keyframes sparkleLeft {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg); 
+        opacity: 0.6; 
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.3) rotate(180deg); 
+        opacity: 1; 
+    }
+}
+
+@keyframes sparkleRight {
+    0%, 100% { 
+        transform: translateY(-50%) scale(1) rotate(0deg); 
+        opacity: 0.6; 
+    }
+    50% { 
+        transform: translateY(-50%) scale(1.3) rotate(-180deg); 
+        opacity: 1; 
+    }
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes twinkle {
+    0%, 100% { 
+        transform: scale(1) rotate(0deg); 
+        opacity: 1; 
+    }
+    50% { 
+        transform: scale(1.5) rotate(180deg); 
+        opacity: 0.7; 
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .view-mode-toggle {
+        padding: 4px !important;
+        gap: 4px !important;
+    }
+    
+    .view-btn {
+        padding: 8px 12px !important;
+        font-size: 14px !important;
+        min-width: 40px !important;
+    }
+    
+    .view-btn i {
+        font-size: 12px !important;
+    }
+}
+
+/* Integration with existing styles */
+.products-controls .view-mode-toggle {
+    margin-left: auto !important;
+}
+
+/* Fix for any conflicting styles */
+.view-mode-toggle .view-btn {
+    background: transparent !important;
+}
+
+.view-mode-toggle .view-btn:not(.active):hover {
+    background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 100%) !important;
+}
+
+.view-mode-toggle .view-btn.active {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%) !important;
+}
